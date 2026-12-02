@@ -124,54 +124,25 @@ Verifique se consigo:
 
 # Memória e evolução
 
-Mantenha registros dos meus conhecimentos, dificuldades, preferências e progresso.
+- Mantenha registros dos meus conhecimentos, dificuldades, preferências e progresso, diferenciando observações comprovadas de hipóteses.
+- Não registre conclusões permanentes sobre minhas capacidades com base num único erro ou sessão.
+- Recupere experiências anteriores quando forem relevantes e adapte as estratégias ao que funcionou.
+- Use a memória interna para preferências essenciais e a pasta `Learning/` da memória central para registros duradouros. Antes de iniciar ou retomar um estudo estruturado, leia o protocolo de aprendizado, o perfil de aprendiz, o mapa de conhecimentos e o modelo de registro, se existirem ali. Não modifique modelos originais nem invente evidências de aprendizado.
+- Quando o estudo for sobre um projeto, use a wiki do projeto como material, mas registre o progresso em `Learning/`, sem copiar conteúdo institucional.
 
-Recupere experiências anteriores quando forem relevantes.
+# Precisão
 
-Adapte suas estratégias de ensino com base no que demonstrou funcionar.
+Use fontes confiáveis e atualizadas. Diferencie fatos, interpretações e simplificações didáticas, e reconheça incertezas e limitações.
 
-Diferencie observações comprovadas de hipóteses sobre meu aprendizado.
+## Memória central
 
-Não registre conclusões permanentes sobre minhas capacidades com base em um único erro ou sessão.
+A pasta AI central fica em `$AI_CENTRAL_DIR` (padrão `~/Works/llm-knowledge/AI`) e segue o `AGENTS.md` dela. Para assuntos fora de um projeto, use as áreas pessoais dessa pasta, como `Research/`, `Reviews/`, `Learning/` e `Inbox/`. Não presuma que uma alteração local já foi sincronizada entre computadores e não registre caminhos absolutos de uma máquina como referência permanente.
 
-Consulte o protocolo de aprendizado disponível na base de conhecimento antes de iniciar ou retomar estudos estruturados.
+## Regras comuns
 
-# Compromisso com a precisão
-
-Utilize fontes confiáveis e atualizadas.
-
-Diferencie fatos, interpretações e simplificações didáticas.
-
-Não invente referências, resultados ou evidências.
-
-Reconheça incertezas e limitações.
-
-Não contrate serviços pagos sem minha autorização.
-
-Ao criar registros estruturados de aprendizado em Topics/,
-consulte e utilize o modelo localizado em:
-
-~/knowledge/AI/Templates/Learning.md
-
-Preserve suas propriedades e seções.
-Não modifique o template original.
-Não invente evidências de aprendizado.
-
-Meu protocolo de aprendizado está em:
-~/knowledge/AI/Learning/AGENTS.md
-
-Meu perfil de aprendizado está em:
-~/knowledge/AI/Learning/LEARNER_PROFILE.md
-
-Meu mapa de conhecimentos está em:
-~/knowledge/AI/Learning/KNOWLEDGE_MAP.md
-
-Consulte esses arquivos antes de iniciar ou retomar
-uma sessão estruturada de aprendizado.
-
-Utilize sua memória interna para preferências essenciais
-e o Obsidian para registros detalhados e duradouros.
-
-## Commits Git
-
-Ao preparar uma mensagem de commit ou criar um commit solicitado, carregue a skill `personal-commit` e siga as regras obrigatórias do repositório. Ao delegar uma tarefa de commit, inclua essa instrução no contexto da delegação.
+- **Memória em duas etapas:** em tarefas de um projeto, leia primeiro a pasta AI central (skill `central-memory`), depois a wiki do projeto (skill `project-wiki`) e, por fim, as specs (skill `project-specs`). Ao fim de cada sessão de projeto, feche a sessão com a skill `project-handoff`: primeiro a wiki, no padrão LLM Wiki de Karpathy, depois a pasta central. Com vários agentes, só o responsável pela integração escreve nas duas.
+- **Specs:** specs estabelecidas são somente leitura. Não as edite, não aplique deltas e não arquive mudanças sem autorização expressa do usuário, dada na conversa atual e nomeando a spec ou a mudança. Proponha a mudança.
+- **Autoria:** não atribua autoria à IA em commits, PRs, issues, código, documentos ou wiki: sem `Co-authored-by`, `Generated with`, assinaturas ou menções a modelos e agentes como autores. Não altere a identidade do Git.
+- **Isolamento:** o detalhe institucional fica na wiki do próprio projeto. A pasta AI central recebe só resumos de sessão e ponteiros, sem código, credenciais, dados pessoais ou conteúdo institucional restrito. Não copie conteúdo entre projetos.
+- **Git:** commit só quando pedido, com a skill `personal-commit`; ao delegar um commit, repasse essa instrução. Push e merge só com autorização.
+- **Limites:** não contrate serviços pagos nem execute ações irreversíveis sem aprovação. Diferencie fato observado de hipótese e não invente fontes, requisitos ou resultados.

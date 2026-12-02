@@ -33,3 +33,10 @@ Siga as regras obrigatórias do repositório e as instruções do usuário para 
    ```
 
 4. Confira o hash e a mensagem gravada. A criação do commit é local. Envie ao remoto somente quando solicitado.
+
+## Autoria
+
+- O commit é do usuário. Não adicione `Co-authored-by`, `Generated with`, `Assisted-by`, `Signed-off-by` em nome de IA, emojis de robô nem qualquer menção a modelos, agentes ou ferramentas como autores, na mensagem ou no corpo.
+- Não use `--author`, não altere `user.name` ou `user.email` e não reescreva autor ou committer.
+- Se a ferramenta acrescentar atribuição automaticamente, remova-a da mensagem antes de gravar e avise o usuário para desligar a opção na ferramenta.
+- Antes de concluir, confira com `git log -1 --format=%B` que a mensagem gravada não tem atribuição de IA.

@@ -1,61 +1,51 @@
 ---
 name: project-onboarding
-description: Prepara projetos novos ou existentes para desenvolvimento multiagente com Codex, Herdr e Hermes. Utilize quando solicitado a preparar, inicializar, documentar ou atualizar o contexto de um projeto.
+description: Prepara projetos novos ou existentes para desenvolvimento multiagente, ligando o projeto à sua wiki (padrão LLM Wiki de Karpathy) e às suas specs. Use quando pedirem para preparar, inicializar, documentar ou atualizar o contexto de um projeto.
 ---
 
 # Objetivo
 
-Preparar o projeto atual para desenvolvimento assistido por múltiplos agentes, preservando sua arquitetura, documentação e convenções.
+Preparar o projeto atual para desenvolvimento assistido por vários agentes, preservando sua arquitetura, documentação e convenções.
 
 # Procedimento
 
 ## 1. Diagnóstico
 
-- Identifique a raiz do projeto.
-- Verifique o estado do Git.
+- Identifique a raiz do projeto e o estado do Git.
 - Consulte a documentação existente.
-- Identifique tecnologias, frameworks e dependências.
-- Identifique frontend, backend, serviços e banco de dados.
+- Identifique tecnologias, frameworks, dependências, frontend, backend, serviços e banco de dados.
 - Identifique comandos de execução, build e testes.
 
-## 2. Análise especializada
+## 2. Wiki
 
-Quando a complexidade justificar, utilize os subagentes:
+- Localize a wiki do projeto com a skill `project-wiki`.
+- Se não houver, proponha onde criá-la (`wiki/` e `raw/` no próprio repositório, ou um repositório `<projeto>-wiki` ao lado) e só a crie com autorização. Na criação, inclua `wiki/index.md`, `wiki/log.md` e, se útil, um `AGENTS.md` de esquema para a wiki.
+- Com autorização, faça o ingest dos documentos existentes, como arquitetura, regras de negócio, decisões e testes. Os originais ficam onde estão ou são copiados para `raw/` sem alteração.
 
-- architect: arquitetura e dependências.
-- business: requisitos e regras de negócio.
-- qa: testes e critérios de aceitação.
-- security: restrições e riscos relevantes.
+## 3. Memória central
 
-Evite delegações desnecessárias em projetos pequenos.
+- Registre o projeto na pasta AI central (skill `central-memory`): crie o cartão em `Projects/<projeto>.md`, com repositório, wiki e specs, e a linha no `INDEX.md`.
 
-## 3. Documentação
+## 4. Specs
 
-Crie ou atualize, conforme necessário:
+- Localize as specs com a skill `project-specs` e registre na wiki onde elas estão e como são mantidas.
+- Não crie nem altere specs estabelecidas nesta etapa.
 
-- AGENTS.md
-- docs/ARCHITECTURE.md
-- docs/BUSINESS_RULES.md
-- docs/DECISIONS.md
-- docs/TESTING.md
-- docs/TASKS.md
-- docs/HANDOFF.md
+## 5. Análise especializada
 
-Reutilize documentos existentes que já cumpram essas funções. Não duplique informações.
+Quando a complexidade justificar, use architect, business, qa, security e designer. Evite delegações desnecessárias em projetos pequenos.
 
-## 4. Colaboração multiagente
+## 6. AGENTS.md do projeto
 
-- Identifique os limites de responsabilidade entre componentes.
-- Documente dependências e contratos entre serviços.
-- Defina procedimentos seguros para desenvolvimento paralelo.
-- Não utilize Git Worktrees como estratégia padrão.
-- Evite alterações concorrentes nos mesmos arquivos.
+Crie ou atualize o `AGENTS.md` para orientar sessões futuras:
 
-## 5. Continuidade
+- onde estão a wiki e as specs, e a ordem de leitura antes de agir: pasta AI central, wiki e specs;
+- que cada sessão termina com a skill `project-handoff`;
+- comandos de execução, build e testes;
+- limites entre componentes e regras para trabalho paralelo, sem Git Worktrees como padrão;
+- regras do projeto: specs estabelecidas só mudam com autorização expressa e nada atribui autoria à IA.
 
-Configure o AGENTS.md para orientar sessões futuras a consultar a documentação relevante antes de executar tarefas.
-
-Registre lacunas de conhecimento, decisões pendentes e riscos identificados.
+Reutilize documentos que já cumprem essas funções. Não duplique informações.
 
 ## Restrições
 
@@ -67,4 +57,4 @@ Registre lacunas de conhecimento, decisões pendentes e riscos identificados.
 
 ## Resultado
 
-Apresente os arquivos criados ou atualizados, a estrutura identificada, as pendências e as recomendações para colaboração multiagente.
+Apresente os arquivos criados ou atualizados, onde ficaram a wiki, as specs e o cartão na central, as pendências e as recomendações.

@@ -3,8 +3,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 SCRIPT_REPO="$(dirname -- "$SCRIPT_DIR")"
 REPO="${AI_DOTFILES_DIR:-$SCRIPT_REPO}"
-PROFILES=(researcher reviewer assistant learning-mentor project-manager tech-lead)
-SKILLS=(project-onboarding feature-development full-review bug-investigation multi-agent-team project-handoff personal-commit tech-lead-orchestration)
+source "$SCRIPT_DIR/lists.sh"
 AUTO_YES=0; [[ ${1:-} == --yes ]] && AUTO_YES=1
 [[ $# -le 1 ]] || { echo "Uso: $0 [--yes]" >&2; exit 2; }
 [[ -d "$REPO/.git" ]] || { echo "Repositório não encontrado: $REPO" >&2; exit 1; }
@@ -25,6 +24,7 @@ copy_skill() {
 }
 for p in "${PROFILES[@]}"; do copy_file "$HOME/.hermes/profiles/$p/SOUL.md" "$REPO/hermes/$p/SOUL.md"; done
 copy_file "$HOME/.codex/AGENTS.md" "$REPO/codex/AGENTS.md"
+copy_file "$HOME/.codex/RTK.md" "$REPO/codex/RTK.md"
 shopt -s nullglob
 for f in "$HOME"/.codex/agents/*.toml; do copy_file "$f" "$REPO/codex/agents/$(basename "$f")"; done
 for f in "$HOME"/.gemini/config/agents/*.md; do copy_file "$f" "$REPO/antigravity/agents/$(basename "$f")"; done

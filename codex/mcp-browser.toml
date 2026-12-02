@@ -1,0 +1,9 @@
+# Trecho de referência para ~/.codex/config.toml. Os scripts não instalam este arquivo.
+# Dá ao Codex, e ao subagente designer, acesso ao Chrome pelo Chrome DevTools MCP.
+# Copie o bloco para o config.toml local e abra uma nova sessão do Codex.
+
+[mcp_servers.chrome-devtools]
+command = "npx"
+args = ["-y", "chrome-devtools-mcp@latest"]
+# Opções usadas num dos computadores de origem: "--autoConnect", "--experimentalVision".
+# Confira a documentação do chrome-devtools-mcp antes de adicioná-las.

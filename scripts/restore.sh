@@ -22,22 +22,32 @@ restore_tree() {
     mkdir -p "$(dirname "$target")"; install -m "$mode" "$f" "$target"
   done < <(find "$src" -type f -not -path '*/.git/*' -print0)
 }
-hermes_commit_skill="$REPO/skills/personal-commit"
-restore_tree "$hermes_commit_skill" "$HOME/.hermes/skills/personal-commit"
-for p in researcher reviewer assistant learning-mentor project-manager tech-lead; do
-  profile_dir="$HOME/.hermes/profiles/$p"
-  restore_file "$REPO/hermes/$p/SOUL.md" "$profile_dir/SOUL.md"
-  restore_tree "$hermes_commit_skill" "$profile_dir/skills/personal-commit"
-done
-for s in project-onboarding feature-development full-review bug-investigation multi-agent-team project-handoff tech-lead-orchestration; do
-  restore_tree "$REPO/skills/$s" "$HOME/.hermes/profiles/tech-lead/skills/$s"
-done
+source "$SCRIPT_DIR/lists.sh"
+# Hermes: skills na categoria ai-dotfiles; perfis criados pelo próprio Hermes quando faltarem.
+hermes_skills() { local s; for s in "${SKILLS[@]}"; do restore_tree "$REPO/skills/$s" "$1/$HERMES_SKILL_CATEGORY/$s"; done
+  restore_file "$REPO/hermes/skills-category.md" "$1/$HERMES_SKILL_CATEGORY/DESCRIPTION.md"; }
+if [[ -d "$HOME/.hermes" ]]; then
+  hermes_skills "$HOME/.hermes/skills"
+  for p in "${PROFILES[@]}"; do
+    profile_dir="$HOME/.hermes/profiles/$p"
+    if [[ ! -d "$profile_dir" ]]; then
+      if command -v hermes >/dev/null && confirm "Criar o perfil Hermes $p, clonado do perfil ativo?"; then hermes profile create "$p" --clone >/dev/null
+      else echo "Perfil Hermes ausente, ignorado: $p"; continue; fi
+    fi
+    restore_file "$REPO/hermes/$p/SOUL.md" "$profile_dir/SOUL.md"
+    hermes_skills "$profile_dir/skills"
+  done
+else echo "Hermes não encontrado em ~/.hermes; perfis e skills do Hermes ignorados."; fi
 restore_file "$REPO/codex/AGENTS.md" "$HOME/.codex/AGENTS.md"
+restore_file "$REPO/codex/RTK.md" "$HOME/.codex/RTK.md"
 shopt -s nullglob
 for f in "$REPO"/codex/agents/*.toml; do restore_file "$f" "$HOME/.codex/agents/$(basename "$f")"; done
 for f in "$REPO"/antigravity/agents/*.md; do restore_file "$f" "$HOME/.gemini/config/agents/$(basename "$f")"; done
-for s in project-onboarding feature-development full-review bug-investigation multi-agent-team project-handoff personal-commit tech-lead-orchestration; do
+for s in "${SKILLS[@]}"; do
   restore_tree "$REPO/skills/$s" "$HOME/.agents/skills/$s"
   restore_tree "$REPO/skills/$s" "$HOME/.gemini/config/skills/$s"
+done
+for s in "${EXTERNAL_SKILLS[@]}"; do
+  [[ -d "$HOME/.agents/skills/$s" ]] || echo "Aviso: skill externa ausente em ~/.agents/skills: $s (veja o README)."
 done
 echo "Restauração concluída; config.toml, credenciais e históricos não são aplicados."

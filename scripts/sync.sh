@@ -2,7 +2,7 @@
 set -euo pipefail
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 SCRIPT_REPO="$(dirname -- "$SCRIPT_DIR")"
-REPO="${AI_DOTFILES_DIR:-$SCRIPT_REPO}"; KNOWLEDGE="${KNOWLEDGE_DIR:-$HOME/knowledge}"
+REPO="${AI_DOTFILES_DIR:-$SCRIPT_REPO}"; KNOWLEDGE="${KNOWLEDGE_DIR:-$HOME/Works/llm-knowledge}"
 confirm() { local a; read -r -p "$1 [s/N] " a; [[ "$a" == s || "$a" == S || "$a" == sim || "$a" == SIM ]]; }
 stage_repo() {
   local label="$1" dir="$2"; shift 2
